@@ -1,0 +1,10 @@
+
+// Test the simple webhook
+fetch('http://localhost:5678/webhook/test-webhook', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ test: 'hello' })
+})
+.then(r => r.json())
+.then(data => console.log('Test result:', data))
+.catch(e => console.log('Test error:', e))
